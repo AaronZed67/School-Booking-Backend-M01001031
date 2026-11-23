@@ -2,15 +2,22 @@
 require("dotenv").config();
 
 const express = require("express");
+const path = require("path");
 const { MongoClient, ObjectId } = require("mongodb");
-
 const app = express();
 const port = 3000;
-
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("schoolBooking");
 
 app.use(express.json());
+
+app.use(function(req, res, next) {
+    console.log("Incoming " + req.method + " request to " + req.url);
+    next();
+});
+
+const imagePath = path.resolve(__dirname, "images");
+app.use("/images", express.static(imagePath));
 
 app.get("/", (req, res) => {
     res.send("School booking backend is running! test");
@@ -70,6 +77,10 @@ app.put("/lessons/:_id", async (req, res) => {
         console.error(error);
         res.status(500).send("Error updating lesson");
     }
+});
+
+app.use(function(req, res) {
+    res.status(404).send("File or page not found");
 });
 
 async function startServer() {
