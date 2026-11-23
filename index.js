@@ -2,6 +2,7 @@
 require("dotenv").config();
 
 const express = require("express");
+const cors = require("cors");
 const path = require("path");
 const { MongoClient, ObjectId } = require("mongodb");
 const app = express();
@@ -9,6 +10,7 @@ const port = 3000;
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("schoolBooking");
 
+app.use(cors());
 app.use(express.json());
 
 app.use(function(req, res, next) {
