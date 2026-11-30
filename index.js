@@ -6,7 +6,7 @@ const cors = require("cors");
 const path = require("path");
 const { MongoClient, ObjectId } = require("mongodb");
 const app = express();
-const port = 3000;
+const port = process.env.PORT || 3000;
 const client = new MongoClient(process.env.MONGODB_URI);
 const db = client.db("schoolBooking");
 
